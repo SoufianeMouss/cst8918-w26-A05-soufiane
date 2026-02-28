@@ -44,3 +44,10 @@ variable "admin_username" {
   description = "Admin username for the VM."
   default     = "azureadmin"
 }
+############################
+# 4.2 Resource Group
+############################
+resource "azurerm_resource_group" "rg" {
+  name     = "${var.labelPrefix}-A05-RG"
+  location = var.region
+}
