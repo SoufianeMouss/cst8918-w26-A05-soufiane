@@ -155,12 +155,6 @@ variable "ssh_public_key_path" {
   default     = "~/.ssh/id_rsa.pub"
 }
 
-variable "ssh_public_key_path" {
-  type        = string
-  description = "Path to your SSH public key (e.g., ~/.ssh/id_rsa.pub)."
-  default     = "~/.ssh/id_rsa.pub"
-}
-
 resource "azurerm_linux_virtual_machine" "vm" {
   name                = "${var.labelPrefix}-A05-VM"
   location            = azurerm_resource_group.rg.location
