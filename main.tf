@@ -151,8 +151,8 @@ data "cloudinit_config" "init" {
 
 variable "ssh_public_key_path" {
   type        = string
-  description = "Path to your SSH public key (e.g., ~/.ssh/id_rsa.pub)."
-  default     = "~/.ssh/id_rsa.pub"
+  description = "SSH public key."
+  default     = "id_ed25519.pub"
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
