@@ -148,3 +148,50 @@ data "cloudinit_config" "init" {
     content      = file("${path.module}/init.sh")
   }
 }
+
+variable "ssh_public_key_path" {
+  type        = string
+  description = "Path to your SSH public key (e.g., ~/.ssh/id_rsa.pub)."
+  default     = "~/.ssh/id_rsa.pub"
+}
+
+variable "ssh_public_key_path" {
+  type        = string
+  description = "Path to your SSH public key (e.g., ~/.ssh/id_rsa.pub)."
+  default     = "~/.ssh/id_rsa.pub"
+}
+
+resource "azurerm_linux_virtual_machine" "vm" {
+  name                = "${var.labelPrefix}-A05-VM"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+  size                = "Standard_B1s"
+
+  admin_username = var.admin_username
+
+  network_interface_ids = [
+    azurerm_network_interface.nic.id
+  ]
+
+  disable_password_authentication = true
+
+  admin_ssh_key {
+    username   = var.admin_username
+    public_key = file(var.ssh_public_key_path)
+  }
+
+  os_disk {
+    name                 = "${var.labelPrefix}-A05-OSDISK"
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+  source_image_reference {
+    publisher = "Canonical"
+    offer     = "0001-com-ubuntu-server-jammy"
+    sku       = "22_04-lts"
+    version   = "latest"
+  }
+
+  custom_data = data.cloudinit_config.init.rendered
+}
